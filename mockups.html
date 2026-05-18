@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>Mockups — App Verace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Sora:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #0a0a0a;
+    --bg-1: #121212;
+    --bg-2: #1a1a1a;
+    --bg-3: #222222;
+    --fg-0: #ffffff;
+    --fg-1: #d4d4d4;
+    --fg-2: #909090;
+    --fg-3: #5a5a5a;
+    --teal: #009793;
+    --yellow: #f2b705;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --display: 'Sora', system-ui, sans-serif;
+    --ui: 'Raleway', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(0, 151, 147, 0.06), transparent 50%),
+      var(--bg-0);
+    color: var(--fg-1);
+    font-family: var(--ui);
+    min-height: 100vh;
+    padding: 60px 24px 80px;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    max-width: 1200px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    margin-bottom: 32px;
+    padding: 8px 16px;
+    border: 1px solid rgba(0, 151, 147, 0.3);
+    border-radius: 100px;
+    transition: all 200ms ease;
+  }
+  .back-link:hover { background: rgba(0, 151, 147, 0.1); color: var(--fg-0); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--fg-0);
+    margin-bottom: 16px;
+  }
+  .header p {
+    font-size: 17px;
+    color: var(--fg-1);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .disclaimer {
+    max-width: 720px;
+    margin: 32px auto 0;
+    padding: 16px 20px;
+    background: rgba(242, 183, 5, 0.08);
+    border: 1px solid rgba(242, 183, 5, 0.2);
+    border-radius: 6px;
+    color: var(--fg-1);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .disclaimer strong { color: var(--yellow); }
+
+  /* ============ MOCKUPS GRID ============ */
+  .mockups {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 60px 40px;
+    justify-items: center;
+  }
+
+  .mock-wrap {
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .mock-label {
+    margin-top: 24px;
+  }
+  .mock-label .num {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--teal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .mock-label h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--fg-0);
+    margin-top: 4px;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .mock-label p {
+    font-size: 13px;
+    color: var(--fg-2);
+    line-height: 1.5;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  /* ============ PHONE FRAME ============ */
+  .phone {
+    width: 280px;
+    height: 580px;
+    background: #000;
+    border-radius: 38px;
+    padding: 8px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 30px 60px -20px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    position: relative;
+    margin: 0 auto;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-0);
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* notch */
+  .notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 22px;
+    background: #000;
+    border-radius: 100px;
+    z-index: 10;
+  }
+
+  /* status bar */
+  .status-bar {
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 22px 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--fg-0);
+    position: relative;
+    z-index: 5;
+  }
+  .status-bar .icons {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .status-bar svg { width: 14px; height: 14px; }
+
+  /* app header within screen */
+  .app-header {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg-0);
+  }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .app-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--fg-0);
+  }
+  .app-logo .dot { color: var(--teal); }
+
+  /* scrollable content area */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .content::-webkit-scrollbar { width: 0; display: none; }
+
+  /* bottom nav */
+  .bottom-nav {
+    flex-shrink: 0;
+    height: 56px;
+    background: var(--bg-1);
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: 6px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--fg-3);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+  .nav-item svg { width: 18px; height: 18px; }
+  .nav-item.active { color: var(--teal); }
+  .nav-item .badge {
+    position: absolute;
+    top: 6px;
+    right: 50%;
+    transform: translateX(14px);
+    background: var(--teal);
+    color: #000;
+    font-size: 8px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 8px;
+    min-width: 14px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* whatsapp FAB */
+  .wa-fab {
+    position: absolute;
+    top: 50px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    box-shadow: 0 4px 12px rgba(0, 151, 147, 0.4);
+    z-index: 5;
+  }
+  .wa-fab svg { width: 18px; height: 18px; }
+
+  /* ============ HOME SCREEN ============ */
+  .hero-section {
+    position: relative;
+    height: 200px;
+    background:
+      linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.7) 100%),
+      linear-gradient(135deg, #1f3a3a 0%, #0a0a0a 100%);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(0, 151, 147, 0.3), transparent 50%),
+      radial-gradient(circle at 30% 70%, rgba(242, 183, 5, 0.15), transparent 50%);
+  }
+  .hero-section h2 {
+    position: relative;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--fg-0);
+    margin-bottom: 4px;
+  }
+  .hero-section .sub {
+    position: relative;
+    font-size: 11px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    color: var(--fg-1);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--teal); color: #000; border-color: var(--teal); }
+
+  .section-h {
+    padding: 20px 16px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-h h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--fg-0);
+    letter-spacing: -0.01em;
+  }
+  .section-h .more {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 16px 20px;
+  }
+  .pcard {
+    background: var(--bg-1);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+  }
+  .pcard-img {
+    aspect-ratio: 1;
+    background:
+      radial-gradient(ellipse at center, rgba(0, 151, 147, 0.15), transparent 70%),
+      linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg-3);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.04em;
+    position: relative;
+  }
+  .pcard-img.amber { background: radial-gradient(ellipse at center, rgba(242, 183, 5, 0.2), transparent 70%), linear-gradient(135deg, #2a2010, #1a1a1a); color: var(--yellow); }
+  .pcard-img.red { background: radial-gradient(ellipse at center, rgba(225, 36, 31, 0.2), transparent 70%), linear-gradient(135deg, #2a1010, #1a1a1a); color: #e1241f; }
+  .pcard-img.purple { background: radial-gradient(ellipse at center, rgba(169, 127, 154, 0.2), transparent 70%), linear-gradient(135deg, #2a1a25, #1a1a1a); color: #a97f9a; }
+  .pcard-img.green { background: radial-gradient(ellipse at center, rgba(83, 127, 112, 0.25), transparent 70%), linear-gradient(135deg, #1a2520, #1a1a1a); color: #7fb098; }
+  .pcard-img.blue { background: radial-gradient(ellipse at center, rgba(70, 187, 236, 0.2), transparent 70%), linear-gradient(135deg, #102025, #1a1a1a); color: #46bbec; }
+
+  .pcard-body {
+    padding: 10px;
+  }
+  .pcard-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--fg-0);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+  .pcard-style {
+    font-size: 9px;
+    color: var(--fg-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .pcard-price {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 13px;
+  }
+
+  /* ============ CATALOG (just chips + grid like home but no hero) ============ */
+
+  /* ============ PDP ============ */
+  .pdp-photo {
+    aspect-ratio: 1;
+    background:
+      radial-gradient(ellipse at center, rgba(0, 151, 147, 0.2), transparent 60%),
+      linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .pdp-photo .bottle-glyph {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 80px;
+    color: var(--teal);
+    letter-spacing: -0.04em;
+    opacity: 0.5;
+  }
+  .pdp-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+  }
+  .pdp-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .pdp-dot.active { background: var(--fg-0); width: 16px; border-radius: 100px; }
+
+  .pdp-info { padding: 16px; }
+  .pdp-style {
+    font-size: 10px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pdp-title {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--fg-0);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .pdp-price {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--fg-0);
+    margin-bottom: 16px;
+  }
+  .pdp-price .unit { color: var(--fg-2); font-size: 11px; font-weight: 500; margin-left: 4px; }
+
+  .badges {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 5px 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 50px;
+  }
+  .badge .b-label { font-size: 8px; color: var(--fg-2); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .badge .b-value { font-family: var(--display); font-weight: 700; color: var(--fg-0); font-size: 11px; margin-top: 1px; }
+
+  .desc {
+    font-size: 12px;
+    color: var(--fg-1);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .pdp-cta {
+    margin: 16px;
+    padding: 14px;
+    background: var(--teal);
+    color: #000;
+    border-radius: 100px;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pdp-wa {
+    text-align: center;
+    color: var(--fg-2);
+    font-size: 11px;
+    padding: 0 16px 16px;
+  }
+  .pdp-wa span { color: var(--teal); font-weight: 700; }
+
+  /* ============ CART ============ */
+  .cart-items {
+    padding: 8px 16px;
+  }
+  .cart-item {
+    display: flex;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .cart-item:last-child { border-bottom: 0; }
+  .cart-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .cart-img.teal { background: rgba(0, 151, 147, 0.15); color: var(--teal); }
+  .cart-img.amber { background: rgba(242, 183, 5, 0.15); color: var(--yellow); }
+  .cart-img.red { background: rgba(225, 36, 31, 0.15); color: #e1241f; }
+  .cart-body { flex: 1; }
+  .cart-name { font-family: var(--display); font-weight: 700; color: var(--fg-0); font-size: 12px; margin-bottom: 2px; }
+  .cart-style { font-size: 9px; color: var(--fg-2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-2);
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    padding: 2px;
+    width: fit-content;
+  }
+  .cart-qty button {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    background: transparent;
+    color: var(--fg-1);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .cart-qty .q { color: var(--fg-0); font-weight: 700; font-size: 11px; min-width: 16px; text-align: center; font-family: var(--display); }
+  .cart-price { font-family: var(--display); font-weight: 700; color: var(--fg-0); font-size: 13px; align-self: flex-start; }
+
+  .cart-summary {
+    padding: 16px;
+    border-top: 1px solid var(--hairline);
+    background: var(--bg-1);
+  }
+  .cart-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 12px;
+    color: var(--fg-1);
+  }
+  .cart-line.total {
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--fg-0);
+    font-size: 16px;
+  }
+  .cart-cta {
+    margin: 14px;
+    padding: 14px;
+    background: var(--yellow);
+    color: #000;
+    border-radius: 100px;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ============ CASHBACK ============ */
+  .cb-hero {
+    padding: 28px 16px 24px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(0, 151, 147, 0.15), transparent 70%);
+    text-align: center;
+  }
+  .cb-label {
+    font-size: 10px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .cb-balance {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--fg-0);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 6px;
+  }
+  .cb-balance .currency { font-size: 24px; color: var(--teal); vertical-align: top; margin-right: 4px; }
+  .cb-info {
+    font-size: 11px;
+    color: var(--fg-2);
+    margin-bottom: 20px;
+  }
+  .cb-cta {
+    margin: 0 16px;
+    padding: 14px;
+    background: var(--teal);
+    color: #000;
+    border-radius: 100px;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .cb-history-h {
+    padding: 24px 16px 8px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--fg-0);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .cb-row {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--hairline);
+    gap: 10px;
+  }
+  .cb-row-info { flex: 1; min-width: 0; }
+  .cb-row-title { font-size: 12px; color: var(--fg-0); font-weight: 600; margin-bottom: 2px; }
+  .cb-row-date { font-size: 10px; color: var(--fg-3); }
+  .cb-amount { font-family: var(--display); font-weight: 700; font-size: 13px; }
+  .cb-amount.pos { color: var(--teal); }
+  .cb-amount.neg { color: var(--fg-2); }
+
+  /* ============ FOOTER NOTE ============ */
+  .footer-note {
+    max-width: 700px;
+    margin: 80px auto 0;
+    text-align: center;
+    color: var(--fg-3);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ============ SMALL SCREENS ============ */
+  @media (max-width: 640px) {
+    body { padding: 32px 16px 60px; }
+    .mockups { gap: 56px 24px; }
+    .phone { width: 260px; height: 540px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="back-link">← Voltar à proposta</a>
+  <div class="eyebrow">Pré-visualização · Conceito</div>
+  <h1>Como o app vai parecer.</h1>
+  <p>
+    Cinco telas-chave em mockups conceituais com a identidade Verace.
+    Use o navegador no celular para ver em escala real.
+  </p>
+  <div class="disclaimer">
+    <strong>Importante:</strong> mockups são conceituais e ilustram a direção visual.
+    O design final é refinado durante a Fase 1, com seu feedback iterativo.
+  </div>
+</div>
+
+<div class="mockups">
+
+  <!-- ============ 01 HOME ============ -->
+  <div class="mock-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h2v-7H2v7zm5 0h2V8H7v14zm5 0h2V2h-2v20zm5 0h2v-9h-2v9zm5 0h2v-4h-2v4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3C7.81 3 3.69 5.4 1.28 9l1.71 1.36C5.06 7.46 8.55 5.5 12.5 5.5s7.44 1.96 9.51 4.86L23.72 9C21.31 5.4 17.19 3 12.5 3zm0 4C9.06 7 6.06 8.91 4.27 11.71l1.71 1.36c1.42-2.22 3.84-3.71 6.52-3.71s5.1 1.49 6.52 3.71l1.71-1.36C18.94 8.91 15.94 7 12.5 7zm0 4c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </span>
+        </div>
+        <div class="app-header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </div>
+          <div class="app-logo">VERACE<span class="dot">.</span></div>
+          <div class="icon-btn"></div>
+        </div>
+        <div class="wa-fab">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        </div>
+        <div class="content">
+          <div class="hero-section">
+            <h2>VIVA SUA<br>VERDADE.</h2>
+            <div class="sub">Cervejaria Verace</div>
+          </div>
+          <div class="chips">
+            <div class="chip active">Todos</div>
+            <div class="chip">Cervejaria</div>
+            <div class="chip">Drinks</div>
+            <div class="chip">Destilaria</div>
+            <div class="chip">Novidades</div>
+          </div>
+          <div class="section-h">
+            <h3>Destaques</h3>
+            <span class="more">Ver tudo</span>
+          </div>
+          <div class="product-grid">
+            <div class="pcard">
+              <div class="pcard-img amber">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Pilsen</div>
+                <div class="pcard-style">American Lager</div>
+                <div class="pcard-price">R$ 16,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img purple">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">1516</div>
+                <div class="pcard-style">German Pils</div>
+                <div class="pcard-price">R$ 18,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img red">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Maracutaia</div>
+                <div class="pcard-style">Fruit Beer</div>
+                <div class="pcard-price">R$ 22,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img green">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Low Carb</div>
+                <div class="pcard-style">Lager</div>
+                <div class="pcard-price">R$ 17,90</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Início</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span>Catálogo</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Busca</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span>Carrinho</span>
+            <span class="badge">2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-label">
+      <div class="num">01 · Home</div>
+      <h3>O que abre primeiro</h3>
+      <p>Hero da marca, categorias acessíveis, destaques de produto e WhatsApp à mão.</p>
+    </div>
+  </div>
+
+  <!-- ============ 02 CATALOGO ============ -->
+  <div class="mock-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h2v-7H2v7zm5 0h2V8H7v14zm5 0h2V2h-2v20zm5 0h2v-9h-2v9zm5 0h2v-4h-2v4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3C7.81 3 3.69 5.4 1.28 9l1.71 1.36C5.06 7.46 8.55 5.5 12.5 5.5s7.44 1.96 9.51 4.86L23.72 9C21.31 5.4 17.19 3 12.5 3zm0 4C9.06 7 6.06 8.91 4.27 11.71l1.71 1.36c1.42-2.22 3.84-3.71 6.52-3.71s5.1 1.49 6.52 3.71l1.71-1.36C18.94 8.91 15.94 7 12.5 7zm0 4c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </span>
+        </div>
+        <div class="app-header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </div>
+          <div class="app-logo">CATÁLOGO</div>
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+        </div>
+        <div class="content">
+          <div class="chips" style="border-bottom: 0; padding-top: 12px;">
+            <div class="chip">Todos</div>
+            <div class="chip active">Cervejaria</div>
+            <div class="chip">Drinks</div>
+            <div class="chip">Destilaria</div>
+          </div>
+          <div class="product-grid" style="padding-top: 8px;">
+            <div class="pcard">
+              <div class="pcard-img amber">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Pilsen</div>
+                <div class="pcard-style">American Lager</div>
+                <div class="pcard-price">R$ 16,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img green">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Low Carb</div>
+                <div class="pcard-style">Lager</div>
+                <div class="pcard-price">R$ 17,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img purple">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">1516</div>
+                <div class="pcard-style">German Pils</div>
+                <div class="pcard-price">R$ 18,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img red">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Maracutaia</div>
+                <div class="pcard-style">Fruit Beer</div>
+                <div class="pcard-price">R$ 22,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img blue">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">Nice Hop</div>
+                <div class="pcard-style">Lager</div>
+                <div class="pcard-price">R$ 19,90</div>
+              </div>
+            </div>
+            <div class="pcard">
+              <div class="pcard-img amber">V</div>
+              <div class="pcard-body">
+                <div class="pcard-name">King's Cross</div>
+                <div class="pcard-style">English Pale Ale</div>
+                <div class="pcard-price">R$ 21,90</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Início</span>
+          </div>
+          <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span>Catálogo</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Busca</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span>Carrinho</span>
+            <span class="badge">2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-label">
+      <div class="num">02 · Catálogo</div>
+      <h3>Tudo o que tem</h3>
+      <p>Filtros sticky por categoria, grid limpa, navegação rápida com o polegar.</p>
+    </div>
+  </div>
+
+  <!-- ============ 03 PDP ============ -->
+  <div class="mock-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h2v-7H2v7zm5 0h2V8H7v14zm5 0h2V2h-2v20zm5 0h2v-9h-2v9zm5 0h2v-4h-2v4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3C7.81 3 3.69 5.4 1.28 9l1.71 1.36C5.06 7.46 8.55 5.5 12.5 5.5s7.44 1.96 9.51 4.86L23.72 9C21.31 5.4 17.19 3 12.5 3zm0 4C9.06 7 6.06 8.91 4.27 11.71l1.71 1.36c1.42-2.22 3.84-3.71 6.52-3.71s5.1 1.49 6.52 3.71l1.71-1.36C18.94 8.91 15.94 7 12.5 7zm0 4c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </span>
+        </div>
+        <div class="app-header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </div>
+          <div></div>
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+        <div class="content">
+          <div class="pdp-photo">
+            <div class="bottle-glyph">V</div>
+            <div class="pdp-dots">
+              <div class="pdp-dot active"></div>
+              <div class="pdp-dot"></div>
+              <div class="pdp-dot"></div>
+              <div class="pdp-dot"></div>
+            </div>
+          </div>
+          <div class="pdp-info">
+            <div class="pdp-style">American Lager</div>
+            <div class="pdp-title">Pilsen</div>
+            <div class="pdp-price">R$ 16,90<span class="unit">/ unidade 600ml</span></div>
+            <div class="badges">
+              <div class="badge"><span class="b-label">ABV</span><span class="b-value">4,8%</span></div>
+              <div class="badge"><span class="b-label">IBU</span><span class="b-value">18</span></div>
+              <div class="badge"><span class="b-label">SRM</span><span class="b-value">3</span></div>
+              <div class="badge"><span class="b-label">600</span><span class="b-value">ML</span></div>
+            </div>
+            <div class="desc">
+              A nossa Pilsen é o cartão de visitas da Verace. Leve, refrescante,
+              com final seco e amargor delicado. Pensada pra durar o dia inteiro,
+              em qualquer momento bom.
+            </div>
+          </div>
+          <div class="pdp-wa"><span>Quer falar?</span> Fale com a gente no WhatsApp</div>
+        </div>
+        <div class="pdp-cta">Adicionar ao carrinho · R$ 16,90</div>
+      </div>
+    </div>
+    <div class="mock-label">
+      <div class="num">03 · Produto</div>
+      <h3>Onde a compra acontece</h3>
+      <p>Fotos generosas, dados técnicos visíveis e CTA grande sempre ao polegar.</p>
+    </div>
+  </div>
+
+  <!-- ============ 04 CART ============ -->
+  <div class="mock-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h2v-7H2v7zm5 0h2V8H7v14zm5 0h2V2h-2v20zm5 0h2v-9h-2v9zm5 0h2v-4h-2v4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3C7.81 3 3.69 5.4 1.28 9l1.71 1.36C5.06 7.46 8.55 5.5 12.5 5.5s7.44 1.96 9.51 4.86L23.72 9C21.31 5.4 17.19 3 12.5 3zm0 4C9.06 7 6.06 8.91 4.27 11.71l1.71 1.36c1.42-2.22 3.84-3.71 6.52-3.71s5.1 1.49 6.52 3.71l1.71-1.36C18.94 8.91 15.94 7 12.5 7zm0 4c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </span>
+        </div>
+        <div class="app-header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </div>
+          <div class="app-logo">CARRINHO</div>
+          <div class="icon-btn"></div>
+        </div>
+        <div class="content">
+          <div class="cart-items">
+            <div class="cart-item">
+              <div class="cart-img teal">V</div>
+              <div class="cart-body">
+                <div class="cart-name">Pilsen 600ml</div>
+                <div class="cart-style">American Lager</div>
+                <div class="cart-qty">
+                  <button>−</button>
+                  <span class="q">6</span>
+                  <button>+</button>
+                </div>
+              </div>
+              <div class="cart-price">R$ 101,40</div>
+            </div>
+            <div class="cart-item">
+              <div class="cart-img amber">V</div>
+              <div class="cart-body">
+                <div class="cart-name">1516 600ml</div>
+                <div class="cart-style">German Pils</div>
+                <div class="cart-qty">
+                  <button>−</button>
+                  <span class="q">3</span>
+                  <button>+</button>
+                </div>
+              </div>
+              <div class="cart-price">R$ 56,70</div>
+            </div>
+            <div class="cart-item">
+              <div class="cart-img red">V</div>
+              <div class="cart-body">
+                <div class="cart-name">Maracutaia 600ml</div>
+                <div class="cart-style">Fruit Beer</div>
+                <div class="cart-qty">
+                  <button>−</button>
+                  <span class="q">1</span>
+                  <button>+</button>
+                </div>
+              </div>
+              <div class="cart-price">R$ 22,90</div>
+            </div>
+          </div>
+        </div>
+        <div class="cart-summary">
+          <div class="cart-line"><span>Subtotal (10 itens)</span><span>R$ 181,00</span></div>
+          <div class="cart-line" style="color: var(--teal); font-weight: 600;"><span>Cashback disponível</span><span>− R$ 47,30</span></div>
+          <div class="cart-line"><span>Frete</span><span>Calculado a seguir</span></div>
+          <div class="cart-line total"><span>Total</span><span>R$ 133,70</span></div>
+        </div>
+        <div class="cart-cta">Pagar agora · R$ 133,70</div>
+      </div>
+    </div>
+    <div class="mock-label">
+      <div class="num">04 · Carrinho</div>
+      <h3>Pronto pra fechar</h3>
+      <p>Cashback aplicado direto no total com um toque. Pagamento acontece na próxima tela, dentro do app.</p>
+    </div>
+  </div>
+
+  <!-- ============ 05 CASHBACK ============ -->
+  <div class="mock-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h2v-7H2v7zm5 0h2V8H7v14zm5 0h2V2h-2v20zm5 0h2v-9h-2v9zm5 0h2v-4h-2v4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3C7.81 3 3.69 5.4 1.28 9l1.71 1.36C5.06 7.46 8.55 5.5 12.5 5.5s7.44 1.96 9.51 4.86L23.72 9C21.31 5.4 17.19 3 12.5 3zm0 4C9.06 7 6.06 8.91 4.27 11.71l1.71 1.36c1.42-2.22 3.84-3.71 6.52-3.71s5.1 1.49 6.52 3.71l1.71-1.36C18.94 8.91 15.94 7 12.5 7zm0 4c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </span>
+        </div>
+        <div class="app-header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </div>
+          <div class="app-logo">MEU CASHBACK</div>
+          <div class="icon-btn"></div>
+        </div>
+        <div class="content">
+          <div class="cb-hero">
+            <div class="cb-label">Saldo disponível</div>
+            <div class="cb-balance"><span class="currency">R$</span>47,30</div>
+            <div class="cb-info">Acumulado em 3 compras desde fevereiro</div>
+          </div>
+          <div class="cb-cta">Usar no próximo carrinho</div>
+          <div class="cb-history-h">Histórico</div>
+          <div class="cb-row">
+            <div class="cb-row-info">
+              <div class="cb-row-title">Pedido #4827 — Pilsen + 1516</div>
+              <div class="cb-row-date">12 mai · 5% de R$ 158,10</div>
+            </div>
+            <div class="cb-amount pos">+ R$ 7,90</div>
+          </div>
+          <div class="cb-row">
+            <div class="cb-row-info">
+              <div class="cb-row-title">Cashback usado · Pedido #4783</div>
+              <div class="cb-row-date">28 abr · aplicado no carrinho</div>
+            </div>
+            <div class="cb-amount neg">− R$ 30,00</div>
+          </div>
+          <div class="cb-row">
+            <div class="cb-row-info">
+              <div class="cb-row-title">Pedido #4691 — Mix degustação</div>
+              <div class="cb-row-date">15 abr · 5% de R$ 348,00</div>
+            </div>
+            <div class="cb-amount pos">+ R$ 17,40</div>
+          </div>
+          <div class="cb-row">
+            <div class="cb-row-info">
+              <div class="cb-row-title">Pedido #4502 — Maracutaia x12</div>
+              <div class="cb-row-date">02 mar · 5% de R$ 1.040,00</div>
+            </div>
+            <div class="cb-amount pos">+ R$ 52,00</div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Início</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span>Catálogo</span>
+          </div>
+          <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 010-4h12v4M4 6v12a2 2 0 002 2h14v-4M18 12a2 2 0 100 4h4v-4h-4z"/></svg>
+            <span>Cashback</span>
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Conta</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-label">
+      <div class="num">05 · Cashback <span style="color: var(--yellow);">· Fase 2</span></div>
+      <h3>O que faz o cliente voltar</h3>
+      <p>Saldo grande, histórico transparente. O resgate acontece direto no carrinho — um toque e desconta.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  Mockups conceituais usando produtos reais do catálogo Verace.
+  O design final é refinado durante a Fase 1 com seu feedback iterativo.
+</div>
+
+</body>
+</html>

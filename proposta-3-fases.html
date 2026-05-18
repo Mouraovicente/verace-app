@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>Proposta — App Verace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #0a0a0a;
+    --bg-1: #121212;
+    --bg-2: #1a1a1a;
+    --bg-3: #222222;
+    --fg-0: #ffffff;
+    --fg-1: #d4d4d4;
+    --fg-2: #909090;
+    --fg-3: #5a5a5a;
+    --teal: #009793;
+    --teal-soft: rgba(0, 151, 147, 0.12);
+    --teal-border: rgba(0, 151, 147, 0.3);
+    --yellow: #f2b705;
+    --yellow-soft: rgba(242, 183, 5, 0.1);
+    --hairline: rgba(255, 255, 255, 0.08);
+    --hairline-strong: rgba(255, 255, 255, 0.15);
+    --display: 'Sora', 'Filson Pro', system-ui, sans-serif;
+    --ui: 'Raleway', system-ui, sans-serif;
+    --radius: 8px;
+    --max: 1100px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg-0);
+    color: var(--fg-1);
+    font-family: var(--ui);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { color: var(--fg-0); }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    font-size: 14px;
+    color: var(--fg-0);
+  }
+  .nav-brand .dot { color: var(--teal); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .nav-links a { color: var(--fg-2); transition: color 120ms ease; }
+  .nav-links a:hover { color: var(--fg-0); }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 28px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(0, 151, 147, 0.08), transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(242, 183, 5, 0.06), transparent 60%),
+      var(--bg-0);
+  }
+  .hero-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--teal);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--fg-0);
+    margin-bottom: 28px;
+    max-width: 920px;
+  }
+  .hero h1 .accent { color: var(--teal); }
+  .hero .lede {
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--fg-1);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 56px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+    padding-top: 40px;
+    border-top: 1px solid var(--hairline);
+    max-width: 820px;
+  }
+  .hero-meta dt {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--fg-3);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero-meta dd {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--fg-0);
+    font-size: 18px;
+  }
+
+  /* ============ SECTION COMMONS ============ */
+  section {
+    padding: 100px 28px;
+    border-top: 1px solid var(--hairline);
+  }
+  .section-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .section-label .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--teal-border);
+    border-radius: 50%;
+    color: var(--teal);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fg-0);
+    margin-bottom: 24px;
+    max-width: 820px;
+  }
+  .section-subtitle {
+    font-size: 18px;
+    color: var(--fg-1);
+    max-width: 720px;
+    line-height: 1.6;
+    margin-bottom: 56px;
+  }
+
+  /* ============ OVERVIEW ============ */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .overview-prose p { color: var(--fg-1); margin-bottom: 20px; }
+  .overview-prose p:last-child { margin-bottom: 0; }
+  .overview-prose strong { color: var(--fg-0); font-weight: 600; }
+  .summary {
+    background: var(--bg-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+  .summary h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--fg-2);
+    margin-bottom: 24px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--hairline);
+    gap: 16px;
+  }
+  .summary-row:last-of-type { border-bottom: 0; }
+  .summary-row .label { color: var(--fg-1); font-weight: 500; }
+  .summary-row .value { font-family: var(--display); font-weight: 700; color: var(--fg-0); white-space: nowrap; }
+  .summary-total {
+    margin-top: 16px;
+    padding: 20px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .summary-total .label {
+    font-family: var(--display);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .summary-total .value {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--fg-0);
+    font-weight: 800;
+  }
+
+  /* ============ PHASE CARDS ============ */
+  .phases { display: grid; gap: 32px; }
+  .phase {
+    background: var(--bg-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 200ms ease;
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--teal);
+    opacity: 0.7;
+  }
+  .phase:hover { border-color: var(--hairline-strong); }
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+  .phase-tag {
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+  }
+  .phase h3 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--fg-0);
+    margin: 8px 0 24px 0;
+    letter-spacing: -0.02em;
+  }
+  .phase-obj { color: var(--fg-1); font-size: 17px; line-height: 1.6; margin-bottom: 32px; max-width: 720px; }
+  .phase-includes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px 32px;
+  }
+  .phase-includes li {
+    color: var(--fg-1);
+    padding-left: 24px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .phase-includes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .phase-footer {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--hairline);
+  }
+  .phase-stat .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--fg-3);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .phase-stat .value {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fg-0);
+  }
+
+  /* ============ FLOW CALLOUT ============ */
+  .flow-callout {
+    margin: 0 0 32px 0;
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(0, 151, 147, 0.10), rgba(0, 151, 147, 0.02));
+    border: 1px solid rgba(0, 151, 147, 0.25);
+    border-radius: 10px;
+  }
+  .flow-callout-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+  .flow-callout-sub {
+    color: var(--fg-1);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .flow-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .flow-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #000;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .flow-text {
+    font-size: 14px;
+    color: var(--fg-1);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .flow-text strong {
+    color: var(--fg-0);
+    font-weight: 700;
+    font-family: var(--display);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .flow-note {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(0, 151, 147, 0.25);
+    color: var(--fg-2);
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .flow-note strong { color: var(--yellow); font-style: normal; font-family: var(--display); font-weight: 700; }
+
+  /* ============ TIMELINE ============ */
+  .timeline {
+    background: var(--bg-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 40px;
+    overflow-x: auto;
+  }
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    min-width: 700px;
+  }
+  .timeline-cell {
+    padding: 14px 10px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .timeline-cell .month {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--fg-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .timeline-cell .what { color: var(--fg-1); line-height: 1.3; }
+  .timeline-cell.f1 { background: rgba(0, 151, 147, 0.18); border: 1px solid var(--teal-border); }
+  .timeline-cell.f2 { background: rgba(242, 183, 5, 0.12); border: 1px solid rgba(242, 183, 5, 0.3); }
+  .timeline-cell.f3 { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--hairline-strong); }
+  .timeline-cell.buffer { background: var(--bg-2); border: 1px dashed var(--hairline-strong); color: var(--fg-3); }
+  .timeline-legend {
+    display: flex;
+    gap: 28px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--fg-2);
+  }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  .legend-dot.f1 { background: var(--teal); }
+  .legend-dot.f2 { background: var(--yellow); }
+  .legend-dot.f3 { background: var(--fg-2); }
+  .legend-dot.buffer { background: transparent; border: 1px dashed var(--fg-3); }
+
+  /* ============ INVESTMENT ============ */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .invest-card {
+    background: var(--bg-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 36px;
+  }
+  .invest-card h3 {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .invest-card .subtitle {
+    color: var(--fg-2);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .invest-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 15px;
+    gap: 16px;
+  }
+  .invest-row:last-of-type { border-bottom: 0; }
+  .invest-row .label { color: var(--fg-1); }
+  .invest-row .value { color: var(--fg-0); font-weight: 600; white-space: nowrap; }
+  .invest-card .footnote { color: var(--fg-3); font-size: 13px; margin-top: 24px; font-style: italic; line-height: 1.5; }
+
+  /* ============ PREMISES / EXCLUSIONS ============ */
+  .col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .col-2 h3 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fg-0);
+    margin-bottom: 20px;
+  }
+  .col-2 ul { list-style: none; padding: 0; }
+  .col-2 ul li {
+    padding: 12px 0 12px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--fg-1);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .col-2 ul li:last-child { border-bottom: 0; }
+  .col-2 .premises li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .col-2 .exclusions li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: var(--fg-3);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* ============ UPSELLS ============ */
+  .upsells {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .upsell {
+    background: var(--bg-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .upsell h4 {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg-0);
+    margin-bottom: 8px;
+  }
+  .upsell .hours {
+    color: var(--yellow);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .upsell p { color: var(--fg-2); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+
+  /* ============ NEXT / FOOTER ============ */
+  .next-steps {
+    background: var(--bg-1);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius);
+    padding: 48px;
+    text-align: center;
+  }
+  .next-steps h3 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--fg-0);
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .step {
+    text-align: left;
+    padding: 24px;
+    background: var(--bg-2);
+    border-radius: 6px;
+    border-left: 3px solid var(--teal);
+  }
+  .step .num {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step p {
+    color: var(--fg-1);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  footer {
+    padding: 48px 28px 64px;
+    text-align: center;
+    color: var(--fg-3);
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  footer .signature {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--fg-0);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .overview-grid, .invest-grid, .col-2 { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 64px 24px; }
+    .phase { padding: 32px 24px; }
+    .next-steps { padding: 32px 24px; }
+    .invest-card { padding: 24px; }
+  }
+
+  /* ============ PRINT ============ */
+  @media print {
+    body { background: white; color: black; }
+    .nav { display: none; }
+    section { padding: 24px 0; border-color: #ddd; page-break-inside: avoid; }
+    .hero { min-height: auto; padding: 24px 0; }
+    .phase, .invest-card, .summary, .timeline, .upsell, .next-steps, .step {
+      background: white !important; border: 1px solid #ddd !important; color: black !important;
+      page-break-inside: avoid;
+    }
+    .phase-tag, .section-label, .hero-eyebrow, .upsell .hours, .next-steps h3 { color: #006b68 !important; }
+    h1, h2, h3, h4, .phase-stat .value, .summary-row .value, .invest-row .value, .step .num,
+    .hero-meta dd, .summary h3 { color: black !important; }
+    .nav-brand .dot { color: #006b68 !important; }
+    p, li, .phase-obj, .section-subtitle, .lede { color: #333 !important; }
+    .summary-total { background: #f5f5f5 !important; }
+    .summary-total .value, .summary-total .label { color: black !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">VERACE<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#visao">Visão</a>
+      <a href="#fases">Fases</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#investimento">Investimento</a>
+      <a href="mockups.html">Ver mockups →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Proposta · Maio 2026</div>
+    <h1>Um app que vive<br />com seu <span class="accent">cliente.</span></h1>
+    <p class="lede">
+      Aplicativo mobile próprio para a Cervejaria Verace — instalável, com a cara da marca,
+      programa de cashback e relacionamento direto por WhatsApp. Construído sobre a
+      Nuvemshop atual, sem mexer no que já funciona.
+    </p>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px;">
+      <a href="mockups.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; background: var(--teal); color: #000; font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; border-radius: 100px; transition: transform 200ms ease;">
+        Ver mockups das telas
+        <span style="font-size: 18px;">→</span>
+      </a>
+      <a href="#fases" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; background: transparent; color: var(--fg-0); font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--hairline-strong); border-radius: 100px;">
+        Explorar a proposta
+      </a>
+    </div>
+    <dl class="hero-meta">
+      <div>
+        <dt>Para</dt>
+        <dd>Cervejaria Verace</dd>
+      </div>
+      <div>
+        <dt>Endereço</dt>
+        <dd>app.vivaverace.com.br</dd>
+      </div>
+      <div>
+        <dt>Esforço total</dt>
+        <dd>355–525 horas</dd>
+      </div>
+      <div>
+        <dt>Janela</dt>
+        <dd>~7 a 8 meses</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="visao">
+  <div class="section-inner">
+    <div class="section-label"><span class="num">01</span>Visão geral</div>
+    <h2 class="section-title">O que estamos propondo construir</h2>
+    <div class="overview-grid">
+      <div class="overview-prose">
+        <p>
+          A Verace tem hoje uma loja Nuvemshop sólida, um site institucional no WordPress
+          e vendas pelo iFood. O que falta é um <strong>canal direto</strong>: um app
+          próprio onde o cliente abre, navega, compra e fica conectado com a marca.
+        </p>
+        <p>
+          Este app não substitui a Nuvemshop — ela continua sendo o motor de checkout
+          e pagamento. O que ganha vida é uma <strong>experiência mobile premium</strong>,
+          com programa de <strong>cashback</strong> próprio e <strong>WhatsApp</strong> como
+          principal canal de relacionamento.
+        </p>
+        <p>
+          A entrega é dividida em <strong>3 fases independentes</strong>. Cada uma é
+          fechada, entregue e paga separadamente. Você só prossegue quando aprovar
+          a anterior.
+        </p>
+      </div>
+      <aside class="summary">
+        <h3>Resumo executivo</h3>
+        <div class="summary-row">
+          <span class="label">Fase 1 — App com checkout próprio</span>
+          <span class="value">150–230h</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Fase 2 — Conta + Cashback + WhatsApp</span>
+          <span class="value">120–175h</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Fase 3 — Painel de gestão</span>
+          <span class="value">85–120h</span>
+        </div>
+        <div class="summary-total">
+          <span class="label">Total</span>
+          <span class="value">355–525h</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="fases">
+  <div class="section-inner">
+    <div class="section-label"><span class="num">02</span>As três fases</div>
+    <h2 class="section-title">Construído por etapas, entregue por etapas.</h2>
+    <p class="section-subtitle">
+      Cada fase é funcional sozinha. Você decide se continua para a próxima depois de
+      ver o que foi entregue — sem compromisso amarrado.
+    </p>
+
+    <div class="phases">
+
+      <article class="phase">
+        <header class="phase-header">
+          <span class="phase-tag">Fase 1</span>
+        </header>
+        <h3>App de vendas com checkout próprio</h3>
+        <p class="phase-obj">
+          Colocar no ar um app instalável no celular do consumidor, rápido e bonito,
+          que mostra todo o portfólio Verace e <strong>vende dentro do próprio app</strong>
+          — o cliente paga via PIX ou cartão sem nunca sair pra outro site.
+        </p>
+        <ul class="phase-includes">
+          <li>App web instalável (PWA) — funciona em iOS e Android sem ir nas lojas</li>
+          <li>Catálogo, estoque, preço e fotos sincronizados automaticamente da Nuvemshop</li>
+          <li>Telas: Início, Catálogo, Produto, Carrinho, Checkout, Busca</li>
+          <li><strong>Checkout dentro do app</strong> com PIX (QR code) e cartão de crédito</li>
+          <li>Pedido criado direto na Nuvemshop via API — aparece no admin igual aos do site</li>
+          <li>Identidade visual Verace adaptada para mobile</li>
+          <li>Botão WhatsApp sempre visível para dúvidas</li>
+          <li>Hospedagem profissional (Vercel) + domínio app.vivaverace.com.br</li>
+        </ul>
+
+        <div class="flow-callout">
+          <div class="flow-callout-title">Como o pagamento funciona</div>
+          <div class="flow-callout-sub">
+            O gateway base é o <strong style="color: var(--fg-0); font-weight: 700;">Nuvem Pago</strong>
+            — o mesmo que a loja Nuvemshop já usa hoje. Acessamos via API. Se a Nuvemshop não expuser
+            essa API para apps externos, o sistema cai automaticamente em <strong style="color: var(--fg-0); font-weight: 700;">Mercado Pago</strong>
+            como fallback (validação na primeira semana da Fase 1, já orçada).
+          </div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-text">
+                <strong>Carrinho</strong>
+                Cliente revisa itens e clica "Pagar agora" dentro do app.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-text">
+                <strong>Escolha do pagamento</strong>
+                PIX (QR code aparece na tela) ou cartão (formulário tokenizado pelo gateway — o app nunca toca nos dados sensíveis).
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-text">
+                <strong>Confirmação</strong>
+                Pagamento aprovado → pedido entra automaticamente na Nuvemshop via API → tela de "Pedido confirmado" + WhatsApp.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-footer">
+          <div class="phase-stat">
+            <div class="label">Esforço</div>
+            <div class="value">150–230h</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Janela</div>
+            <div class="value">6 a 10 semanas</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Resultado</div>
+            <div class="value">App vendendo</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase">
+        <header class="phase-header">
+          <span class="phase-tag">Fase 2</span>
+        </header>
+        <h3>Conta, cashback e WhatsApp</h3>
+        <p class="phase-obj">
+          O cliente cria conta no app, cada compra gera cashback automaticamente,
+          e o relacionamento passa a acontecer por WhatsApp — boas-vindas, confirmação
+          de pedido, aviso de cashback, entrega do cupom de resgate.
+        </p>
+        <ul class="phase-includes">
+          <li>Cadastro com login por código no WhatsApp</li>
+          <li>Tela "Minha Conta" com pedidos e saldo de cashback</li>
+          <li>Sistema completo de cashback (detalhado abaixo)</li>
+          <li>Aplicação direta do cashback no carrinho — um toque e desconta</li>
+          <li>Notificações automáticas por WhatsApp em pontos-chave</li>
+          <li>Banco de dados próprio para saldos e histórico</li>
+        </ul>
+
+        <div class="flow-callout">
+          <div class="flow-callout-title">Como o cashback vai funcionar, na prática</div>
+          <div class="flow-callout-sub">
+            Como o checkout acontece <strong style="color: var(--fg-0); font-weight: 700;">dentro do app</strong>
+            (Fase 1), o cashback fica simples: o saldo aparece direto no carrinho e o cliente aplica com
+            um toque — sem cupons nem códigos pra copiar.
+          </div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-text">
+                <strong>Compra</strong>
+                Cliente compra dentro do app, paga via PIX ou cartão, e o pedido entra na Nuvemshop normalmente.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-text">
+                <strong>Crédito automático</strong>
+                Pagamento confirmado → app credita o cashback (ex: 5% do valor) → WhatsApp avisa "você ganhou R$ 10".
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-text">
+                <strong>Visualização</strong>
+                Saldo aparece na tela "Meu Cashback" e no canto do carrinho quando o cliente está comprando.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div class="flow-text">
+                <strong>Aplicação em 1 toque</strong>
+                No carrinho: <em>"Você tem R$ 47,30 de cashback — usar agora?"</em> Cliente toca, desconto aplica, paga só o que sobrou.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">5</div>
+              <div class="flow-text">
+                <strong>WhatsApp confirma</strong>
+                Após o pagamento: <em>"Pedido confirmado · R$ 47,30 de cashback utilizado"</em>
+              </div>
+            </div>
+          </div>
+          <div class="flow-note">
+            <strong>Por que ficou tão simples?</strong> Porque como o checkout é nosso (não da Nuvemshop), não precisamos converter saldo em cupom e fazer o cliente colar código em outro lugar. O app conhece o saldo e aplica direto.
+          </div>
+        </div>
+
+        <div class="phase-footer">
+          <div class="phase-stat">
+            <div class="label">Esforço</div>
+            <div class="value">120–175h</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Janela</div>
+            <div class="value">5 a 8 semanas</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Resultado</div>
+            <div class="value">Cliente conectado</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase">
+        <header class="phase-header">
+          <span class="phase-tag">Fase 3</span>
+        </header>
+        <h3>Painel de gestão</h3>
+        <p class="phase-obj">
+          Dar autonomia para a Verace gerenciar o programa de cashback, ver métricas,
+          ajustar regras e se comunicar com a base — sem depender do desenvolvedor
+          para mudanças do dia a dia.
+        </p>
+        <ul class="phase-includes">
+          <li>Dashboard: vendas, novos clientes, cashback emitido vs resgatado</li>
+          <li>Lista de clientes com saldo, busca e filtros</li>
+          <li>Ficha do cliente + ajuste manual de cashback com motivo</li>
+          <li>Configuração das regras de cashback (% por categoria, validade)</li>
+          <li>Envio de mensagens em massa por WhatsApp segmentadas</li>
+          <li>Logs de auditoria das ações administrativas</li>
+        </ul>
+        <div class="phase-footer">
+          <div class="phase-stat">
+            <div class="label">Esforço</div>
+            <div class="value">85–120h</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Janela</div>
+            <div class="value">3 a 5 semanas</div>
+          </div>
+          <div class="phase-stat">
+            <div class="label">Resultado</div>
+            <div class="value">Verace autônoma</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="cronograma">
+  <div class="section-inner">
+    <div class="section-label"><span class="num">03</span>Cronograma</div>
+    <h2 class="section-title">Oito meses, com pausas para sua decisão.</h2>
+    <p class="section-subtitle">
+      Estimativa baseada em dedicação solo de 25–35 horas por semana. Após cada fase,
+      há uma pausa para você revisar a entrega e decidir se segue.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-track" style="grid-template-columns: repeat(8, 1fr); min-width: 800px;">
+        <div class="timeline-cell f1">
+          <div class="month">Mês 1</div>
+          <div class="what">Bootstrap + design system + telas</div>
+        </div>
+        <div class="timeline-cell f1">
+          <div class="month">Mês 2</div>
+          <div class="what">Catálogo + PDP + carrinho</div>
+        </div>
+        <div class="timeline-cell f1">
+          <div class="month">Mês 3</div>
+          <div class="what">Checkout + pagamento + deploy</div>
+        </div>
+        <div class="timeline-cell buffer">
+          <div class="month">Mês 4</div>
+          <div class="what">Buffer + feedback + decisão Fase 2</div>
+        </div>
+        <div class="timeline-cell f2">
+          <div class="month">Mês 5</div>
+          <div class="what">DB + auth + cashback core</div>
+        </div>
+        <div class="timeline-cell f2">
+          <div class="month">Mês 6</div>
+          <div class="what">WhatsApp + integração cashback + testes</div>
+        </div>
+        <div class="timeline-cell buffer">
+          <div class="month">Mês 7</div>
+          <div class="what">Buffer + decisão Fase 3 / início admin</div>
+        </div>
+        <div class="timeline-cell f3">
+          <div class="month">Mês 8</div>
+          <div class="what">Dashboard + broadcast + handoff</div>
+        </div>
+      </div>
+      <div class="timeline-legend">
+        <span><span class="legend-dot f1"></span>Fase 1 — App de vendas</span>
+        <span><span class="legend-dot f2"></span>Fase 2 — Conta + Cashback</span>
+        <span><span class="legend-dot f3"></span>Fase 3 — Painel admin</span>
+        <span><span class="legend-dot buffer"></span>Buffer + decisão</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="investimento">
+  <div class="section-inner">
+    <div class="section-label"><span class="num">04</span>Investimento</div>
+    <h2 class="section-title">O que custa — agora e depois.</h2>
+    <p class="section-subtitle">
+      Valor do desenvolvimento é fechado por fase em conjunto após esta proposta.
+      Custos mensais ficam em nome da Verace (contas suas, sem intermediário).
+    </p>
+
+    <div class="invest-grid">
+      <div class="invest-card">
+        <h3>Setup inicial</h3>
+        <div class="subtitle">Pagos uma única vez</div>
+        <div class="invest-row">
+          <span class="label">Domínio app.vivaverace.com.br</span>
+          <span class="value">R$ 0</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Hospedagem (Vercel) — Fase 1</span>
+          <span class="value">R$ 0</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Configuração Nuvemshop API</span>
+          <span class="value">R$ 0</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Fotos / branding</span>
+          <span class="value">R$ 0</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Fonte oficial Filson Pro (opcional)</span>
+          <span class="value">R$ 0–700</span>
+        </div>
+        <p class="footnote">
+          Filson Pro é opcional. Sem ela, usamos uma alternativa gratuita visualmente
+          equivalente (Sora ou Cabinet Grotesk).
+        </p>
+      </div>
+
+      <div class="invest-card">
+        <h3>Custos mensais (a partir da Fase 2)</h3>
+        <div class="subtitle">Contas em nome da Verace</div>
+        <div class="invest-row">
+          <span class="label">Hospedagem (Vercel Pro)</span>
+          <span class="value">R$ 100</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Banco de dados</span>
+          <span class="value">R$ 125–150</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Provedor de WhatsApp</span>
+          <span class="value">R$ 200</span>
+        </div>
+        <div class="invest-row">
+          <span class="label">Monitoring (Sentry free)</span>
+          <span class="value">R$ 0</span>
+        </div>
+        <div class="invest-row" style="border-top: 1px solid var(--hairline-strong); padding-top: 18px; margin-top: 8px;">
+          <span class="label" style="color: var(--fg-0); font-weight: 600;">Total estimado/mês</span>
+          <span class="value">R$ 425–500</span>
+        </div>
+        <p class="footnote">
+          Na Fase 1, tudo cai dentro de planos gratuitos. O custo mensal só começa
+          quando ligamos cashback e WhatsApp na Fase 2.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label"><span class="num">05</span>Premissas e limites</div>
+    <h2 class="section-title">O que assumimos — e o que não está incluído.</h2>
+
+    <div class="col-2">
+      <div>
+        <h3>Premissas</h3>
+        <ul class="premises">
+          <li>Verace fornece acesso à API da Nuvemshop</li>
+          <li>Contato semanal de 15 minutos durante cada fase para validar entregas</li>
+          <li>Fotos de produto e logo SVG atuais disponíveis para reuso</li>
+          <li>Contas de hospedagem, banco e WhatsApp em nome da Verace</li>
+          <li>Conteúdo de copy é fornecido pela Verace ou já está na loja Nuvemshop</li>
+          <li>Mudanças de escopo em fase em execução são pedido adicional</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fora desta proposta</h3>
+        <ul class="exclusions">
+          <li>App nativo iOS/Android nas lojas oficiais</li>
+          <li>Programa de pontos/gamification além do cashback simples</li>
+          <li>Programa de indicação / afiliados</li>
+          <li>Integração com ERP, contabilidade ou NFe</li>
+          <li>Sistema de PDV / caixa de loja física</li>
+          <li>Migração da loja Nuvemshop atual (URLs e SEO permanecem)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label"><span class="num">06</span>Possíveis adicionais</div>
+    <h2 class="section-title">Caminhos para depois.</h2>
+    <p class="section-subtitle">
+      Itens que podem ser contratados durante o projeto ou após a entrega, com orçamento próprio.
+    </p>
+
+    <div class="upsells">
+      <div class="upsell">
+        <h4>Manutenção mensal</h4>
+        <div class="hours">10–15h/mês</div>
+        <p>Correções, ajustes pequenos, monitoramento contínuo</p>
+      </div>
+      <div class="upsell">
+        <h4>Página Viva Prime no app</h4>
+        <div class="hours">40–60h</div>
+        <p>Replicar fluxo de assinatura mensal no novo app</p>
+      </div>
+      <div class="upsell">
+        <h4>Páginas institucionais</h4>
+        <div class="hours">20–40h</div>
+        <p>Sobre, Contato, Onde encontrar dentro do app</p>
+      </div>
+      <div class="upsell">
+        <h4>Push notifications</h4>
+        <div class="hours">12–18h</div>
+        <p>Avisar promoções no celular do cliente</p>
+      </div>
+      <div class="upsell">
+        <h4>Analytics avançado</h4>
+        <div class="hours">10–14h</div>
+        <p>Google Analytics 4, Meta Pixel, eventos personalizados</p>
+      </div>
+      <div class="upsell">
+        <h4>Reskin após 6 meses</h4>
+        <div class="hours">30–50h</div>
+        <p>Segunda iteração de design com dados reais de uso</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proximos">
+  <div class="section-inner">
+    <div class="next-steps">
+      <h3>Próximos passos</h3>
+      <div class="step-grid">
+        <div class="step">
+          <div class="num">01</div>
+          <p>Você revisa esta proposta e ajustamos premissas se necessário</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <p>Fechamos valor da Fase 1 e datas de kick-off</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <p>Primeira versão navegável do app em aproximadamente 4 semanas</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <p>Entrega final da Fase 1 e decisão sobre Fase 2</p>
+        </div>
+      </div>
+      <p style="color: var(--fg-2); font-size: 14px; max-width: 540px; margin: 0 auto;">
+        Esta proposta é válida por 30 dias. Qualquer ajuste pode ser conversado —
+        a estrutura por fase justamente existe para acomodar suas decisões ao longo do tempo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="signature">Vicente Mourão Lima do Amaral</div>
+  <div>Desenvolvedor — Maio de 2026</div>
+</footer>
+
+</body>
+</html>
